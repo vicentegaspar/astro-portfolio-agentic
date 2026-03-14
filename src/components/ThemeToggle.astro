@@ -1,0 +1,137 @@
+---
+---
+
+<button
+  type="button"
+  class="theme-toggle"
+  aria-label="Toggle dark/light theme"
+  title="Toggle theme (T)"
+>
+  <span class="theme-toggle-icon theme-toggle-icon--sun" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+    </svg>
+  </span>
+  <span class="theme-toggle-icon theme-toggle-icon--moon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+  </span>
+</button>
+
+<script>
+  const STORAGE_KEY = 'portfolio-theme';
+
+  function getSystemTheme() {
+    if (typeof window === 'undefined') return 'dark';
+    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  }
+
+  function getStoredTheme() {
+    if (typeof localStorage === 'undefined') return null;
+    return localStorage.getItem(STORAGE_KEY);
+  }
+
+  function setTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem(STORAGE_KEY, theme);
+    }
+  }
+
+  function initTheme() {
+    const stored = getStoredTheme();
+    const theme = (stored === 'light' || stored === 'dark') ? stored : getSystemTheme();
+    setTheme(theme);
+  }
+
+  function handleToggle() {
+    const current = document.documentElement.getAttribute('data-theme') || getSystemTheme();
+    const next = current === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initTheme);
+  } else {
+    initTheme();
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const btn = document.querySelector('.theme-toggle');
+    btn?.addEventListener('click', handleToggle);
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.key === 't' || e.key === 'T') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        const active = document.activeElement;
+        const isInput = active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA');
+        if (!isInput) {
+          e.preventDefault();
+          handleToggle();
+        }
+      }
+    });
+  });
+
+  window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
+    if (!getStoredTheme()) setTheme(e.matches ? 'light' : 'dark');
+  });
+</script>
+
+<style>
+  .theme-toggle {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    color: var(--color-text-muted);
+    transition: color var(--transition), border-color var(--transition), background var(--transition);
+  }
+
+  .theme-toggle:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent-border);
+  }
+
+  .theme-toggle-icon {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.5);
+    transition: opacity var(--transition), transform var(--transition);
+  }
+
+  .theme-toggle-icon svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .theme-toggle-icon--sun {
+    opacity: 1;
+    transform: none;
+  }
+
+  [data-theme="light"] .theme-toggle-icon--sun {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.5);
+  }
+
+  [data-theme="light"] .theme-toggle-icon--moon {
+    opacity: 1;
+    transform: none;
+  }
+
+  .theme-toggle-icon--moon {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.5);
+  }
+</style>

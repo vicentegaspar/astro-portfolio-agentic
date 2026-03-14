@@ -1,0 +1,736 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout title="Portfolio | Astro + Cloudflare" description="A modern portfolio showcasing Astro framework capabilities with Cloudflare deployment.">
+  <Header />
+  <main class="main" id="main-content">
+    <!-- Hero: This Website -->
+    <section class="hero">
+      <div class="hero-content">
+        <span class="hero-badge">Astro + Cloudflare</span>
+        <h1 class="hero-title">
+          This website.
+          <br />
+          <span class="hero-accent">Built for the edge.</span>
+        </h1>
+        <p class="hero-desc">
+          A production-ready landing page demonstrating zero-JS-by-default architecture,
+          server-side rendering, and deployment on Cloudflare's global network.
+        </p>
+        <div class="hero-actions">
+          <a href="/projects" class="btn btn-primary">View Projects</a>
+          <a href="/about" class="btn btn-secondary">About</a>
+          <a href="/api/hello" class="btn btn-ghost" target="_blank">Try API</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true"></div>
+    </section>
+
+    <!-- Astro Capabilities -->
+    <section class="section" id="astro">
+      <div class="section-header reveal">
+        <h2 class="section-label">Capabilities</h2>
+        <h3 class="section-title">Why Astro</h3>
+      </div>
+      <div class="card-grid">
+        <article class="capability-card">
+          <div class="capability-icon" aria-hidden="true">0</div>
+          <h4>Zero JS by default</h4>
+          <p>Ship only the JavaScript you need. Static HTML and CSS until you opt in to interactivity.</p>
+        </article>
+        <article class="capability-card">
+          <div class="capability-icon" aria-hidden="true">◈</div>
+          <h4>Islands architecture</h4>
+          <p>Use React, Vue, Svelte, or Solid only where needed. Hydrate components on demand.</p>
+        </article>
+        <article class="capability-card">
+          <div class="capability-icon" aria-hidden="true">⚡</div>
+          <h4>Content-focused</h4>
+          <p>MDX, Markdown, CMS integrations. Full-stack when you need it—API routes, server functions.</p>
+        </article>
+        <article class="capability-card">
+          <div class="capability-icon" aria-hidden="true">∞</div>
+          <h4>Framework agnostic</h4>
+          <p>Bring your favorite tools. Astro works with any UI library or none at all.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Cloudflare Advantages -->
+    <section class="section section-alt" id="cloudflare">
+      <div class="section-header reveal">
+        <h2 class="section-label">Hosting</h2>
+        <h3 class="section-title">Why Cloudflare</h3>
+      </div>
+      <div class="card-grid">
+        <article class="capability-card capability-card--cloudflare">
+          <div class="capability-icon capability-icon--cloudflare" aria-hidden="true">🌐</div>
+          <h4>Edge deployment</h4>
+          <p>Your site runs in 300+ cities worldwide. Sub-50ms response times for users everywhere.</p>
+        </article>
+        <article class="capability-card capability-card--cloudflare">
+          <div class="capability-icon capability-icon--cloudflare" aria-hidden="true">⚙</div>
+          <h4>Workers & bindings</h4>
+          <p>D1 for SQL, KV for key-value, R2 for object storage. Server functions at the edge.</p>
+        </article>
+        <article class="capability-card capability-card--cloudflare">
+          <div class="capability-icon capability-icon--cloudflare" aria-hidden="true">🔒</div>
+          <h4>Security & scale</h4>
+          <p>DDoS protection, SSL, and auto-scaling included. Pay only for what you use.</p>
+        </article>
+        <article class="capability-card capability-card--cloudflare">
+          <div class="capability-icon capability-icon--cloudflare" aria-hidden="true">🛠</div>
+          <h4>Wrangler dev</h4>
+          <p>Local development with platform proxy. One command to deploy. Full bindings support.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Tech Stack -->
+    <section class="section" id="tech">
+      <div class="section-header reveal">
+        <h2 class="section-label">Stack</h2>
+        <h3 class="section-title">Built with</h3>
+      </div>
+      <div class="tech-grid">
+        <a href="https://astro.build" target="_blank" rel="noopener" class="tech-item reveal">
+          <span class="tech-name">Astro</span>
+          <span class="tech-desc">Web framework</span>
+        </a>
+        <a href="https://workers.cloudflare.com" target="_blank" rel="noopener" class="tech-item reveal">
+          <span class="tech-name">Cloudflare</span>
+          <span class="tech-desc">Edge hosting</span>
+        </a>
+        <a href="https://www.typescriptlang.org" target="_blank" rel="noopener" class="tech-item reveal">
+          <span class="tech-name">TypeScript</span>
+          <span class="tech-desc">Type safety</span>
+        </a>
+        <a href="https://developers.cloudflare.com/workers/wrangler" target="_blank" rel="noopener" class="tech-item reveal">
+          <span class="tech-name">Wrangler</span>
+          <span class="tech-desc">Deploy tooling</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section section-alt" id="contact">
+      <div class="section-header reveal">
+        <h2 class="section-label">Reach out</h2>
+        <h3 class="section-title">Get in touch</h3>
+      </div>
+      <div class="contact-block reveal">
+        <p class="contact-desc">
+          Have a project in mind or want to learn more? Send a message via WhatsApp.
+        </p>
+        <a href="https://wa.me/85999999999?text=this%20is%20a%20custom%20message!" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
+          Chat on WhatsApp
+        </a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<script>
+  function initScrollReveal() {
+    if (typeof window === 'undefined') return;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    const revealEls = document.querySelectorAll('.capability-card, .reveal');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    revealEls.forEach((el) => observer.observe(el));
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initScrollReveal);
+  } else {
+    initScrollReveal();
+  }
+</script>
+
+<style>
+  .main {
+    position: relative;
+    z-index: 5;
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding: 0 var(--content-padding) var(--space-4xl);
+  }
+
+  /* Hero - mobile first */
+  @keyframes heroReveal {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .hero {
+    padding: var(--space-2xl) 0 var(--space-4xl);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero-visual {
+    display: none;
+  }
+
+  .hero-content .hero-badge,
+  .hero-content .hero-title,
+  .hero-content .hero-desc,
+  .hero-content .hero-actions {
+    animation: heroReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-content .hero-badge { animation-delay: 0.05s; }
+  .hero-content .hero-title { animation-delay: 0.12s; }
+  .hero-content .hero-desc { animation-delay: 0.2s; }
+  .hero-content .hero-actions { animation-delay: 0.28s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-content .hero-badge,
+    .hero-content .hero-title,
+    .hero-content .hero-desc,
+    .hero-content .hero-actions {
+      animation: none;
+    }
+  }
+
+  .hero-badge {
+    display: inline-block;
+    padding: var(--space-xs) var(--space-md);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    background: var(--color-accent-muted);
+    border-radius: var(--radius-full);
+    margin-bottom: var(--space-lg);
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 8vw, 3.5rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    margin: 0 0 var(--space-md);
+    line-height: 1.1;
+  }
+
+  .hero-accent {
+    color: var(--color-accent);
+    background: linear-gradient(135deg, var(--color-accent), var(--color-accent-hover));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--color-text-muted);
+    max-width: 480px;
+    margin: 0 0 var(--space-xl);
+    line-height: 1.7;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-md) var(--space-lg);
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    transition: all var(--transition);
+  }
+
+  .btn-primary {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  .btn-primary:hover {
+    background: var(--color-accent-hover);
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    background: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--color-text-muted);
+  }
+
+  .btn-ghost:hover {
+    color: var(--color-accent);
+  }
+
+  .btn-lg {
+    font-size: 1rem;
+    padding: var(--space-lg) var(--space-xl);
+  }
+
+  /* Sections */
+  .section {
+    padding: var(--space-4xl) 0;
+  }
+
+  .section-alt {
+    background: linear-gradient(180deg, transparent 0%, var(--color-accent-muted) 50%, transparent 100%);
+    margin: 0 calc(-1 * var(--content-padding));
+    padding: var(--space-4xl) var(--content-padding);
+  }
+
+  @media (min-width: 1024px) {
+    .section {
+      padding: var(--space-4xl) 0 var(--space-4xl);
+    }
+
+    .section-alt {
+      margin: 0 calc(-1 * var(--content-padding));
+      padding: 5rem var(--content-padding);
+    }
+
+    .section-header {
+      margin-bottom: var(--space-3xl);
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 3vw, 2.75rem);
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .section {
+      padding: 6rem 0;
+    }
+
+    .section-alt {
+      padding: 6rem var(--content-padding);
+    }
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin: 0 0 var(--space-sm);
+  }
+
+  .section-header {
+    margin-bottom: var(--space-2xl);
+  }
+
+  .section-header.reveal {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .section-header.reveal.is-visible {
+    animation: cardReveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .section-header.reveal {
+      opacity: 1;
+      transform: none;
+    }
+    .section-header.reveal.is-visible {
+      animation: none;
+    }
+  }
+
+  .section-title {
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 0 0 0;
+  }
+
+  /* Card grid - mobile: 1 col, tablet: 2, desktop: 4 */
+  .card-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+
+  @media (min-width: 640px) {
+    .card-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .card-grid {
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-xl);
+    }
+
+    .capability-card {
+      padding: var(--space-xl) var(--space-xl);
+    }
+
+    .capability-card h4 {
+      font-size: 1.15rem;
+    }
+
+    .capability-card p {
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+
+    .capability-icon {
+      width: 48px;
+      height: 48px;
+      font-size: 1.35rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .card-grid {
+      gap: 1.75rem;
+    }
+
+    .capability-card {
+      padding: 1.75rem 1.5rem;
+    }
+
+    .capability-card:hover {
+      box-shadow: 0 16px 48px rgba(15, 23, 42, 0.4), 0 0 0 1px var(--color-accent-border);
+    }
+  }
+
+  /* Scroll-triggered reveal animation */
+  @keyframes cardReveal {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .capability-card {
+    padding: var(--space-xl);
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    opacity: 0;
+    transform: translateY(24px);
+    transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+  }
+
+  .capability-card.is-visible {
+    animation: cardReveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .capability-card:nth-child(1).is-visible { animation-delay: 0.05s; }
+  .capability-card:nth-child(2).is-visible { animation-delay: 0.12s; }
+  .capability-card:nth-child(3).is-visible { animation-delay: 0.19s; }
+  .capability-card:nth-child(4).is-visible { animation-delay: 0.26s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .capability-card {
+      opacity: 1;
+      transform: none;
+    }
+
+    .capability-card.is-visible {
+      animation: none;
+    }
+  }
+
+  .capability-card:hover {
+    border-color: var(--color-accent-border);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(15, 23, 42, 0.5);
+  }
+
+  .capability-card--cloudflare:hover {
+    border-color: var(--color-accent-border);
+  }
+
+  .capability-icon {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: var(--color-accent);
+    background: var(--color-accent-muted);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-md);
+  }
+
+  .capability-icon--cloudflare {
+    background: var(--color-accent-muted);
+  }
+
+  .capability-card h4 {
+    font-size: 1.1rem;
+    margin: 0 0 var(--space-sm);
+  }
+
+  .capability-card p {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  /* Tech stack */
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+  }
+
+  @media (min-width: 640px) {
+    .tech-grid {
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-lg);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .tech-item {
+      padding: 1.5rem var(--space-xl);
+    }
+
+    .tech-name {
+      font-size: 1.15rem;
+    }
+
+    .tech-desc {
+      font-size: 0.85rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .tech-grid {
+      gap: var(--space-xl);
+    }
+
+    .tech-item {
+      padding: 1.75rem var(--space-xl);
+    }
+
+    .tech-item:hover {
+      box-shadow: 0 16px 48px rgba(15, 23, 42, 0.35);
+    }
+  }
+
+  .tech-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--space-xl);
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+  }
+
+  .tech-item.is-visible {
+    animation: cardReveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .tech-item:nth-child(1).is-visible { animation-delay: 0.05s; }
+  .tech-item:nth-child(2).is-visible { animation-delay: 0.12s; }
+  .tech-item:nth-child(3).is-visible { animation-delay: 0.19s; }
+  .tech-item:nth-child(4).is-visible { animation-delay: 0.26s; }
+
+  .tech-item:hover {
+    border-color: var(--color-accent-border);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(15, 23, 42, 0.4);
+  }
+
+  .tech-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--color-text);
+    margin-bottom: var(--space-xs);
+  }
+
+  .tech-desc {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tech-item {
+      opacity: 1;
+      transform: none;
+    }
+    .tech-item.is-visible {
+      animation: none;
+    }
+  }
+
+  /* Contact */
+  .contact-block {
+    max-width: 480px;
+    margin: 0 auto;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  .contact-block.is-visible {
+    animation: cardReveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .contact-desc {
+    font-size: 1.1rem;
+    color: var(--color-text-muted);
+    line-height: 1.7;
+    margin: 0 0 var(--space-xl);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .contact-block {
+      opacity: 1;
+      transform: none;
+    }
+    .contact-block.is-visible {
+      animation: none;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .contact-block {
+      max-width: 560px;
+      padding: var(--space-2xl) 0;
+    }
+
+    .contact-desc {
+      font-size: 1.2rem;
+      margin-bottom: var(--space-2xl);
+    }
+
+    .btn-lg {
+      font-size: 1.05rem;
+      padding: 1rem 2rem;
+    }
+  }
+
+  @media (min-width: 640px) {
+    .hero {
+      padding: var(--space-3xl) 0 var(--space-4xl);
+    }
+
+    .hero-desc {
+      font-size: 1.1rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero {
+      padding: var(--space-4xl) 0;
+      flex-direction: row;
+      align-items: center;
+      gap: var(--space-4xl);
+      min-height: 70vh;
+    }
+
+    .hero-content {
+      flex: 1;
+      max-width: 640px;
+    }
+
+    .hero-visual {
+      display: block;
+      flex: 0 0 320px;
+      height: 320px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, var(--color-accent-muted) 0%, transparent 50%);
+      border: 1px solid var(--color-border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: 
+        radial-gradient(circle at 30% 30%, rgba(96, 165, 250, 0.15) 0%, transparent 40%),
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 20px,
+          rgba(148, 163, 184, 0.03) 20px,
+          rgba(148, 163, 184, 0.03) 21px
+        );
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 4vw, 3.75rem);
+    }
+
+    .hero-desc {
+      font-size: 1.125rem;
+      max-width: 520px;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .hero {
+      gap: var(--space-4xl);
+      min-height: 75vh;
+    }
+
+    .hero-visual {
+      flex: 0 0 380px;
+      height: 380px;
+    }
+
+    .hero-title {
+      font-size: clamp(3rem, 3.5vw, 4rem);
+    }
+  }
+</style>

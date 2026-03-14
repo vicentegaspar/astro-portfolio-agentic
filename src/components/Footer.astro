@@ -1,0 +1,151 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a href="/" class="footer-logo">Portfolio</a>
+        <p class="footer-tagline">Astro + Cloudflare at the edge.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/projects">Projects</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+      <div class="footer-tech">
+        <span class="footer-tech-label">Built with</span>
+        <a href="https://astro.build" target="_blank" rel="noopener">Astro</a>
+        <span class="footer-sep">&</span>
+        <a href="https://workers.cloudflare.com" target="_blank" rel="noopener">Cloudflare</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; {year} Portfolio. Server functions & D1 database coming soon.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    position: relative;
+    z-index: 5;
+    margin-top: var(--space-4xl);
+    padding: var(--space-xl) var(--content-padding);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .footer-inner {
+    max-width: var(--content-max);
+    margin: 0 auto;
+  }
+
+  .footer-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+    text-align: center;
+  }
+
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .footer-logo {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.125rem;
+    color: var(--color-text);
+  }
+
+  .footer-logo:hover {
+    color: var(--color-accent);
+  }
+
+  .footer-tagline {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+
+  .footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-md);
+  }
+
+  .footer-nav a {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+  }
+
+  .footer-nav a:hover {
+    color: var(--color-accent);
+  }
+
+  .footer-tech {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+  }
+
+  .footer-tech-label {
+    margin-right: var(--space-xs);
+  }
+
+  .footer-sep {
+    margin: 0 var(--space-xs);
+    opacity: 0.7;
+  }
+
+  .footer-bottom {
+    margin-top: var(--space-xl);
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--color-border);
+    text-align: center;
+  }
+
+  .footer-copy {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    opacity: 0.7;
+    margin: 0;
+  }
+
+  @media (min-width: 1024px) {
+    .footer {
+      padding: var(--space-3xl) var(--content-padding);
+    }
+
+    .footer-main {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .footer-brand {
+      flex: 0 0 auto;
+    }
+
+    .footer-nav {
+      flex: 0 0 auto;
+      justify-content: flex-start;
+      gap: var(--space-xl);
+    }
+
+    .footer-tech {
+      flex: 0 0 auto;
+      text-align: right;
+    }
+
+    .footer-bottom {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-xl);
+    }
+  }
+</style>

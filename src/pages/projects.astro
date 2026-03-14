@@ -1,0 +1,138 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getProjects } from '../lib/projects';
+import { env } from 'cloudflare:workers';
+
+const { projects, source } = await getProjects(env.DB);
+---
+
+<BaseLayout title="Projects | Portfolio" description="Explore projects built with Astro and Cloudflare.">
+  <Header />
+  <main class="main" id="main-content">
+    <section class="projects-hero">
+      <h1 class="page-title">Projects</h1>
+      <p class="page-subtitle">
+        Showcasing Astro + Cloudflare capabilities.
+        {source === 'd1' && <span class="source-badge">Live from D1</span>}
+      </p>
+    </section>
+
+    <section class="projects-grid">
+      {projects.map((project) => (
+        <article class="project-card">
+          <h3 class="project-title">{project.title}</h3>
+          <p class="project-desc">{project.description}</p>
+          <div class="project-tags">
+            {project.tags.map((tag) => (
+              <span class="tag">{tag}</span>
+            ))}
+          </div>
+          {project.href !== '#' && (
+            <a href={project.href} class="project-link">View project</a>
+          )}
+        </article>
+      ))}
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .main {
+    position: relative;
+    z-index: 5;
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding: 0 var(--content-padding) var(--space-4xl);
+  }
+
+  .projects-hero {
+    padding: var(--space-3xl) 0 var(--space-2xl);
+  }
+
+  .page-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 0 0 0.5rem;
+  }
+
+  .page-subtitle {
+    font-size: 1.125rem;
+    color: var(--color-text-muted);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .source-badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.2rem 0.5rem;
+    background: var(--color-accent-muted);
+    color: var(--color-accent);
+    border-radius: var(--radius-sm);
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-lg);
+    padding: var(--space-xl) 0;
+  }
+
+  @media (min-width: 640px) {
+    .projects-grid {
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    }
+  }
+
+  .project-card {
+    padding: 2rem;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    transition: border-color var(--transition), transform var(--transition);
+  }
+
+  .project-card:hover {
+    border-color: var(--color-accent-border);
+    transform: translateY(-4px);
+  }
+
+  .project-title {
+    font-size: 1.25rem;
+    margin: 0 0 0.75rem;
+  }
+
+  .project-desc {
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    margin: 0 0 1rem;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .tag {
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.25rem 0.6rem;
+    background: var(--color-accent-muted);
+    color: var(--color-accent);
+    border-radius: var(--radius-sm);
+  }
+
+  .project-link {
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+</style>

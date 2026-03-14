@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout title="About | Portfolio" description="Learn about this portfolio and the tech stack behind it.">
+  <Header />
+  <main class="main" id="main-content">
+    <section class="about-hero">
+      <h1 class="page-title">About</h1>
+      <p class="page-subtitle">This portfolio showcases Astro's capabilities on Cloudflare's edge.</p>
+    </section>
+
+    <section class="content">
+      <div class="content-block">
+        <h2>Why Astro?</h2>
+        <p>
+          Astro delivers content-focused websites with minimal JavaScript. Use your favorite framework
+          (React, Vue, Svelte) only where you need interactivity. The rest stays as fast HTML and CSS.
+        </p>
+      </div>
+      <div class="content-block">
+        <h2>Why Cloudflare?</h2>
+        <p>
+          Deploy to the edge. Cloudflare Workers run your server functions globally. Add D1 for SQL,
+          KV for key-value storage, R2 for object storage. All with Wrangler for local development.
+        </p>
+      </div>
+      <div class="content-block">
+        <h2>Coming Soon</h2>
+        <ul>
+          <li>Server functions (API routes, form actions)</li>
+          <li>D1 database integration</li>
+          <li>KV caching layer</li>
+          <li>Contact form with Cloudflare Workers</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .main {
+    position: relative;
+    z-index: 5;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 var(--content-padding) var(--space-4xl);
+  }
+
+  .about-hero {
+    padding: var(--space-3xl) 0 var(--space-2xl);
+  }
+
+  .page-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 0 0 0.5rem;
+  }
+
+  .page-subtitle {
+    font-size: 1.125rem;
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .content-block {
+    padding: var(--space-lg) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .content-block:last-child {
+    border-bottom: none;
+  }
+
+  .content-block h2 {
+    font-size: 1.25rem;
+    margin: 0 0 0.75rem;
+    color: var(--color-accent);
+  }
+
+  .content-block p {
+    color: var(--color-text-muted);
+    margin: 0;
+    line-height: 1.7;
+  }
+
+  .content-block ul {
+    margin: 0;
+    padding-left: 1.25rem;
+    color: var(--color-text-muted);
+    line-height: 1.8;
+  }
+
+  .content-block li {
+    margin-bottom: 0.25rem;
+  }
+</style>

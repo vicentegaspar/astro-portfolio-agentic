@@ -1,0 +1,56 @@
+---
+import '../styles/global.css';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  url?: string;
+}
+
+const { title, description = "A modern portfolio built with Astro and deployed on Cloudflare.", image, url } = Astro.props;
+const canonicalUrl = url || new URL(Astro.url.pathname, Astro.url.origin).href;
+const siteUrl = Astro.site?.href ?? Astro.url.origin;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <script is:inline>
+      (function(){
+        var k='portfolio-theme';
+        var s=typeof localStorage!=='undefined'?localStorage.getItem(k):null;
+        var t=(s==='light'||s==='dark')?s:(typeof window!=='undefined'&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
+        document.documentElement.setAttribute('data-theme',t);
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    {image && <meta property="og:image" content={new URL(image, canonicalUrl).href} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {image && <meta name="twitter:image" content={new URL(image, canonicalUrl).href} />}
+    <link rel="sitemap" type="application/xml" href={`${siteUrl}/sitemap-index.xml`} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <div class="bg-pattern"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-grain"></div>
+    <slot />
+    <WhatsAppFloat />
+  </body>
+</html>
