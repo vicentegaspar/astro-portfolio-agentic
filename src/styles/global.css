@@ -98,10 +98,15 @@ body {
   font-size: 1rem;
   line-height: 1.6;
   color: var(--color-text);
-  background: var(--color-bg);
+  background: linear-gradient(180deg, #0a0f1a 0%, #0f172a 25%, #1e293b 60%, #0f172a 100%);
+  min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: color 0.3s ease;
+}
+
+[data-theme="light"] body {
+  background: linear-gradient(180deg, #e2e8f0 0%, #f8fafc 30%, #ffffff 70%, #f1f5f9 100%);
 }
 
 h1, h2, h3, h4 {
@@ -146,24 +151,24 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
-/* Atmospheric background - dark blue gradient mesh */
+/* Atmospheric background - dark blue gradient overlay */
 .bg-pattern {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 0;
   background-image:
-    radial-gradient(ellipse 100% 60% at 50% -20%, rgba(96, 165, 250, 0.08), transparent 50%),
-    radial-gradient(ellipse 80% 50% at 100% 50%, rgba(30, 41, 59, 0.6), transparent),
-    radial-gradient(ellipse 60% 40% at 0% 80%, rgba(51, 65, 85, 0.4), transparent),
-    linear-gradient(180deg, transparent 0%, var(--color-bg) 100%);
+    radial-gradient(ellipse 120% 80% at 50% -30%, rgba(30, 58, 95, 0.4) 0%, transparent 50%),
+    radial-gradient(ellipse 80% 60% at 100% 20%, rgba(15, 23, 42, 0.6) 0%, transparent 50%),
+    radial-gradient(ellipse 70% 50% at 0% 100%, rgba(30, 41, 59, 0.5) 0%, transparent 50%),
+    radial-gradient(ellipse 100% 40% at 80% 80%, rgba(51, 65, 85, 0.2) 0%, transparent 40%);
 }
 
 [data-theme="light"] .bg-pattern {
   background-image:
-    radial-gradient(ellipse 100% 60% at 50% -20%, rgba(37, 99, 235, 0.06), transparent 50%),
+    radial-gradient(ellipse 100% 60% at 50% -20%, rgba(37, 99, 235, 0.08), transparent 50%),
     radial-gradient(ellipse 80% 40% at 80% 60%, rgba(226, 232, 240, 0.8), transparent),
-    linear-gradient(180deg, transparent 0%, var(--color-bg) 100%);
+    linear-gradient(180deg, transparent 0%, rgba(248, 250, 252, 0.5) 100%);
 }
 
 .bg-grid {
